@@ -1,4 +1,3 @@
-
 export default function Home() {
   const links = [
     { label: "無料予想", href: "/free" },
@@ -8,33 +7,40 @@ export default function Home() {
   ];
 
   return (
-    <main style={{
-      minHeight: "100vh",
-      background: "#080808",
-      color: "#f5f0e5",
-      padding: "12px",
-    }}>
-      <nav style={{
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 10,
-        maxWidth: 750,
-        margin: "0 auto 12px",
-      }}>
+    <main
+      style={{
+        width: "100%",
+        minHeight: "100svh",
+        background: "#080808",
+        color: "#f5f0e5",
+        padding: "8px",
+      }}
+    >
+      <nav
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 8,
+          width: "100%",
+          margin: "0 auto 8px",
+        }}
+      >
         {links.map((link) => (
           <a
             key={link.href}
             href={link.href}
             style={{
               display: "block",
+              width: "100%",
               textAlign: "center",
-              padding: "15px 8px",
+              padding: "15px 5px",
               background: "#17130c",
               border: "1px solid #d5ad55",
               color: "#d5ad55",
               textDecoration: "none",
               fontWeight: "bold",
               borderRadius: 5,
+              fontSize: 14,
             }}
           >
             {link.label} →
@@ -42,24 +48,23 @@ export default function Home() {
         ))}
       </nav>
 
-      <div style={{
-        position: "relative",
-        width: "100%",
-        height: 0,
-        paddingTop: "84.041%",
-        overflow: "hidden",
-      }}>
+      <div
+        style={{
+          width: "100%",
+          height: "calc(100svh - 110px)",
+          minHeight: 500,
+          overflow: "hidden",
+        }}
+      >
         <iframe
           loading="eager"
           title="輪帝 RINTEI"
           src="https://www.canva.com/design/DAHbOQS6ULs/MGDS_umjaaIYtOdy5DnbYA/view?embed"
           allowFullScreen
           style={{
-            position: "absolute",
+            display: "block",
             width: "100%",
             height: "100%",
-            top: 0,
-            left: 0,
             border: 0,
           }}
         />
