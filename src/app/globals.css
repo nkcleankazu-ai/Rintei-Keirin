@@ -7,11 +7,24 @@
 }
 
 html {
+  width: 100%;
+  min-height: 100%;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
+  padding: 0;
+  overflow-x: hidden;
   background: #090909;
   color: white;
+}
+
+iframe {
+  max-width: 100%;
 }
