@@ -8,12 +8,12 @@ export default function TokushohoPage() {
       <div className="space-y-6">
         <section>
           <h2 className="font-bold">販売事業者</h2>
-          <p>事業者名：未設定</p>
+          <p>ゼンヴァークス</p>
         </section>
 
         <section>
           <h2 className="font-bold">運営責任者</h2>
-          <p>未設定</p>
+          <p>伊藤和正</p>
         </section>
 
         <section>
@@ -43,24 +43,24 @@ export default function TokushohoPage() {
 
         <section>
           <h2 className="font-bold">支払方法</h2>
-          <p>未設定（決済画面に表示します）</p>
+          <p>銀行振込</p>
         </section>
 
         <section>
           <h2 className="font-bold">支払時期</h2>
-          <p>購入手続き時にお支払いいただきます。</p>
+          <p>当方が案内する期限までにお振り込みください。</p>
         </section>
 
         <section>
           <h2 className="font-bold">サービス提供時期</h2>
-          <p>決済完了後、利用可能となります。</p>
+          <p>入金確認後、利用可能となります。</p>
         </section>
 
         <section>
           <h2 className="font-bold">返品・キャンセルについて</h2>
           <p>
             デジタルサービスの性質上、購入後のお客様都合による返金・キャンセルは原則としてお受けしておりません。
-            ただし、法令上必要な場合や当社に責任がある場合はこの限りではありません。
+            ただし、法令上必要な場合や当方に責任がある場合はこの限りではありません。
           </p>
         </section>
       </div>
