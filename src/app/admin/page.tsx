@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -162,6 +163,20 @@ export default function AdminPage() {
   if (!isAdmin) {
     return (
       <main style={{ background: "#080808", color: "#f5f0e5", minHeight: "100vh", padding: 30 }}>
+        <button
+          onClick={() => router.push("/")}
+          style={{
+            padding: "12px 18px",
+            marginBottom: 20,
+            background: "#080808",
+            color: "#d5ad55",
+            border: "1px solid #d5ad55",
+            borderRadius: 8,
+            fontWeight: "bold",
+          }}
+        >
+          ← トップページへ戻る
+        </button>
         <h1 style={{ color: "#d5ad55" }}>管理者ページ</h1>
         <p>{message}</p>
       </main>
@@ -171,6 +186,22 @@ export default function AdminPage() {
   return (
     <main style={{ minHeight: "100vh", background: "#080808", color: "#f5f0e5", padding: 20 }}>
       <div style={{ maxWidth: 750, margin: "auto" }}>
+        <button
+          onClick={() => router.push("/")}
+          style={{
+            padding: "12px 18px",
+            marginBottom: 20,
+            background: "#080808",
+            color: "#d5ad55",
+            border: "1px solid #d5ad55",
+            borderRadius: 8,
+            fontWeight: "bold",
+            cursor: "pointer",
+          }}
+        >
+          ← トップページへ戻る
+        </button>
+
         <h1 style={{ color: "#d5ad55", letterSpacing: 3 }}>輪帝 ADMIN</h1>
 
         <h2 style={{ color: "#d5ad55", marginTop: 30 }}>銀行振込申請</h2>
