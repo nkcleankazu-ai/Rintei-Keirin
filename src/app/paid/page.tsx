@@ -14,6 +14,15 @@ type Prediction = {
   coin_cost: number;
 };
 
+function getToday() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function isDisplayable(item: Prediction) {
+  return !item.race_date || item.race_date.slice(0, 10) >= getToday();
+}
+
 export default function PaidPage() {
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
@@ -60,7 +69,12 @@ export default function PaidPage() {
       if (!active) return;
 
       if (profile) setBalance(profile.coin_balance);
-      if (!error && items) setPredictions(items);
+
+      if (!error && items) {
+        setPredictions(
+          (items as Prediction[]).filter(isDisplayable)
+        );
+      }
 
       if (!purchaseError && purchases) {
         setPurchasedIds(
