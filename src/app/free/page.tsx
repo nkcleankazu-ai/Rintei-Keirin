@@ -14,6 +14,11 @@ type Prediction = {
   content: string;
 };
 
+function today() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 export default function FreePage() {
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
@@ -42,7 +47,11 @@ export default function FreePage() {
 
       if (!active) return;
 
-      setPredictions(predictionError ? [] : data ?? []);
+      const current = predictionError ? [] : (data ?? []).filter(
+        item => !item.race_date || item.race_date >= today()
+      );
+
+      setPredictions(current);
       setLoading(false);
     }
 
@@ -55,35 +64,75 @@ export default function FreePage() {
 
   if (loading) {
     return (
-      <main style={{ minHeight: "100vh", background: "#080808", color: "#d5ad55", display: "grid", placeItems: "center" }}>
+      <main style={{
+        minHeight: "100vh",
+        background: "#080808",
+        color: "#d5ad55",
+        display: "grid",
+        placeItems: "center"
+      }}>
         認証確認中...
       </main>
     );
   }
 
   return (
-    <main style={{ minHeight: "100vh", background: "#080808", color: "#f5f0e5", padding: 22 }}>
+    <main style={{
+      minHeight: "100vh",
+      background: "#080808",
+      color: "#f5f0e5",
+      padding: 22
+    }}>
       <div style={{ maxWidth: 750, margin: "auto" }}>
-        <Link href="/" style={{ color: "#d5ad55" }}>← TOPへ戻る</Link>
+        <Link href="/" style={{ color: "#d5ad55" }}>
+          ← TOPへ戻る
+        </Link>
 
-        <h1 style={{ textAlign: "center", color: "#d5ad55", marginTop: 45, letterSpacing: 4 }}>
+        <h1 style={{
+          textAlign: "center",
+          color: "#d5ad55",
+          marginTop: 45,
+          letterSpacing: 4
+        }}>
           FREE PREDICTION
         </h1>
-        <p style={{ textAlign: "center", color: "#999" }}>輪帝 無料予想</p>
+
+        <p style={{ textAlign: "center", color: "#999" }}>
+          輪帝 無料予想
+        </p>
 
         {predictions.length === 0 ? (
-          <p style={{ textAlign: "center", color: "#aaa", marginTop: 40 }}>
+          <p style={{
+            textAlign: "center",
+            color: "#aaa",
+            marginTop: 40
+          }}>
             現在公開中の無料予想はありません。
           </p>
         ) : (
-          predictions.map((item) => (
-            <article key={item.id} style={{ border: "1px solid #514126", background: "#12100c", padding: 22, marginTop: 20 }}>
+          predictions.map(item => (
+            <article key={item.id} style={{
+              border: "1px solid #514126",
+              background: "#12100c",
+              padding: 22,
+              marginTop: 20
+            }}>
               <p style={{ color: "#d5ad55", fontSize: 12 }}>
-                {item.race_date || "開催日未設定"}　/　無料予想
+                {item.race_date || "開催日未設定"} / 無料予想
               </p>
-              <h2 style={{ color: "#d5ad55" }}>{item.title}</h2>
-              <p style={{ color: "#aaa" }}>{item.race_name}</p>
-              <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.9 }}>
+
+              <h2 style={{ color: "#d5ad55" }}>
+                {item.title}
+              </h2>
+
+              <p style={{ color: "#aaa" }}>
+                {item.race_name}
+              </p>
+
+              <div style={{
+                whiteSpace: "pre-wrap",
+                lineHeight: 1.9
+              }}>
                 {item.content}
               </div>
             </article>
